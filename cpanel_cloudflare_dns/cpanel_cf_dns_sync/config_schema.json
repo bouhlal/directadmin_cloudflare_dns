@@ -1,0 +1,78 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "title": "Cloudflare DNS Sync Domain Configuration Schema",
+    "description": "Configuration schema for per-domain Cloudflare proxy settings",
+    "required": ["proxy_default", "proxy_record"],
+    "properties": {
+        "proxy_default": {
+            "type": "boolean",
+            "description": "Default proxy status for all proxiable records (A, AAAA, CNAME) that don't have specific settings"
+        },
+        "proxy_record": {
+            "type": "object",
+            "description": "Per-record-type proxy configuration",
+            "properties": {
+                "A": {
+                    "description": "A record proxy settings",
+                    "oneOf": [
+                        {
+                            "type": "boolean",
+                            "description": "Apply this proxy status to all A records"
+                        },
+                        {
+                            "type": "object",
+                            "description": "Per-hostname A record proxy settings",
+                            "patternProperties": {
+                                "^[a-zA-Z0-9.-]+$": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    ]
+                },
+                "AAAA": {
+                    "description": "AAAA record proxy settings",
+                    "oneOf": [
+                        {
+                            "type": "boolean",
+                            "description": "Apply this proxy status to all AAAA records"
+                        },
+                        {
+                            "type": "object",
+                            "description": "Per-hostname AAAA record proxy settings",
+                            "patternProperties": {
+                                "^[a-zA-Z0-9.-]+$": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    ]
+                },
+                "CNAME": {
+                    "description": "CNAME record proxy settings",
+                    "oneOf": [
+                        {
+                            "type": "boolean",
+                            "description": "Apply this proxy status to all CNAME records"
+                        },
+                        {
+                            "type": "object",
+                            "description": "Per-hostname CNAME record proxy settings",
+                            "patternProperties": {
+                                "^[a-zA-Z0-9.-]+$": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    ]
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}

@@ -1,0 +1,28 @@
+# Composer
+/cpanel_cf_dns_sync/vendor/
+composer.lock
+composer.phar
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE Files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak
+*.cache
+
+# Domain-specific configs (may contain sensitive info)
+# Uncomment if you want to exclude domain configs from version control
+# /cpanel_cf_dns_sync/domains/*.json
+# !/cpanel_cf_dns_sync/domains/default.json

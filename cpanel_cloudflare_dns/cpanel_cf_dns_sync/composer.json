@@ -1,0 +1,21 @@
+{
+    "name": "cpanel/cloudflare-dns-sync",
+    "description": "Automatic DNS synchronization from cPanel/WHM to Cloudflare",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Claude Code",
+            "email": "noreply@anthropic.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.2",
+        "cloudflare/sdk": "^1.2",
+        "opis/json-schema": "^2.3"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}
